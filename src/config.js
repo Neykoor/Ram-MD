@@ -7,7 +7,6 @@ export const cargarConfig = async () => {
   return {
     ...config,
     prefijo: config.prefijo || '.',
-    numeroBot: soloDigitos(process.env.BOT_NUMERO || config.numeroBot),
     owners: (config.owners || []).map(soloDigitos).filter(Boolean),
     claveSqlite: process.env.BOT_CLAVE_SQLITE || undefined,
     tokenGateway: process.env.BOT_TOKEN || undefined
