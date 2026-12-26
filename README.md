@@ -20,6 +20,8 @@ npm install
 npm start
 ```
 
+La primera vez, la consola pide tu número con código de país para darte el código de vinculación. Si presionas Enter sin escribirlo, muestra un QR.
+
 `sharp` e `infinitysqlite` son opcionales. Si no se instalan en tu equipo, el bot arranca igual y solo fallan los comandos que los usan.
 
 ## Configuración (`config.json`)
@@ -27,7 +29,6 @@ npm start
 | Campo | Para qué sirve |
 |---|---|
 | `prefijo` | Prefijo de los comandos |
-| `numeroBot` | Número con código de país, sin `+`. Si lo llenas se usa código de vinculación. Vacío muestra QR |
 | `codigoVinculacion` | Opcional, 8 letras o números para elegir tu código |
 | `owners` | Números con permiso de dueño, por ejemplo `["5216640000000"]` |
 | `publico` | `false`: solo dueños. `true`: cualquiera puede usar los comandos no restringidos |
@@ -37,7 +38,7 @@ npm start
 
 El número del bot siempre cuenta como dueño: puedes escribir los comandos desde ese mismo WhatsApp.
 
-Variables opcionales: `BOT_NUMERO`, `BOT_TOKEN`, `BOT_CLAVE_SQLITE`, `FFMPEG_PATH`, `LOG_LEVEL`.
+Variables opcionales: `BOT_TOKEN`, `BOT_CLAVE_SQLITE`, `FFMPEG_PATH`, `LOG_LEVEL`.
 
 ## Uso
 
