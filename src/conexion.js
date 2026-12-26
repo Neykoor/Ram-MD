@@ -1,4 +1,5 @@
 import { join } from 'node:path'
+import { createInterface } from 'node:readline/promises'
 import qrcode from 'qrcode-terminal'
 import makeWASocket, {
   Browsers,
@@ -12,7 +13,23 @@ import makeWASocket, {
 } from 'baileys'
 import { DATOS } from './servicios.js'
 import { prepararSocket } from './manejador.js'
-import { dormir } from './utiles.js'
+import { dormir, soloDigitos } from './utiles.js'
+
+const preguntarNumero = async () => {
+  if (!process.stdin.isTTY) return ''
+  const consola = createInterface({ input: process.stdin, output: process.stdout })
+  consola.on('SIGINT', () => process.exit(0))
+  try {
+    while (true) {
+      const respuesta = await consola.question('\nEscribe tu número con código de país (Enter para usar QR): ')
+      const numero = soloDigitos(respuesta)
+      if (!respuesta.trim() || (numero.length >= 8 && numero.length <= 15)) return numero
+      console.log('Número no válido, inténtalo de nuevo')
+    }
+  } finally {
+    consola.close()
+  }
+}
 
 const crearAutenticacion = async config => {
   if (config.autenticacion === 'sqlite') {
@@ -26,6 +43,7 @@ const crearAutenticacion = async config => {
 
 export const iniciarBot = async (config, servicios) => {
   const { state, saveCreds } = await crearAutenticacion(config)
+  const numeroBot = state.creds.account ? '' : await preguntarNumero()
 
   const conectar = async () => {
     const { version } = await fetchLatestBaileysVersion()
@@ -50,12 +68,12 @@ export const iniciarBot = async (config, servicios) => {
 
     sock.ev.on('connection.update', async ({ connection, lastDisconnect, qr }) => {
       if (qr) {
-        if (config.numeroBot && !state.creds.registered) {
+        if (numeroBot && !state.creds.registered) {
           if (codigoPedido) return
           codigoPedido = true
           try {
             const propio = normalizePairingCode(config.codigoVinculacion) || undefined
-            const codigo = await sock.requestPairingCode(config.numeroBot, propio)
+            const codigo = await sock.requestPairingCode(numeroBot, propio)
             console.log(`\nCódigo de vinculación: ${formatPairingCode(codigo)}\n`)
           } catch (error) {
             codigoPedido = false
