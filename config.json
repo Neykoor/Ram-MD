@@ -1,0 +1,14 @@
+{
+  "nombre": "Bot Prueba Baileys",
+  "prefijo": ".",
+  "numeroBot": "",
+  "codigoVinculacion": "",
+  "owners": [],
+  "publico": false,
+  "autenticacion": "archivos",
+  "rechazarLlamadas": false,
+  "gateway": {
+    "activo": false,
+    "puerto": 3000
+  }
+}
