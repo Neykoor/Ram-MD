@@ -9,11 +9,26 @@ Bot de WhatsApp para probar `@neykoorz/baileys@8.0.9-rc19`.
 
 | Sistema | Instalar ffmpeg |
 |---|---|
-| Termux | `pkg install nodejs ffmpeg` |
+| Termux | `bash termux.sh` (instala todo, ver abajo) |
 | Ubuntu / Debian | `sudo apt install ffmpeg` |
 | Windows | `winget install ffmpeg` |
 
+## Termux
+
+Usa la versión de Termux de F-Droid o GitHub. Dentro de la carpeta del bot, en el almacenamiento interno de Termux (por ejemplo `~/Ram-MD-main`, no en `/sdcard`):
+
+```bash
+bash termux.sh
+npm start
+```
+
+El script instala Node.js, ffmpeg y las herramientas para compilar `infinitysqlite`, y después las dependencias de npm. En Android, `sharp` funciona con su versión WebAssembly (`@img/sharp-wasm32`), que es más lenta que la nativa.
+
+Para que Android no detenga el bot al apagar la pantalla, ejecuta `termux-wake-lock` antes de `npm start`.
+
 ## Instalación
+
+En otros sistemas:
 
 ```bash
 npm install
