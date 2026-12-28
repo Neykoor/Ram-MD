@@ -142,8 +142,18 @@ export const prepararSocket = async (sock, config, servicios) => {
     const texto = extraerTexto(contenido)
     if (!texto.trim().startsWith(config.prefijo)) return
 
-    const remitente = message.key.fromMe ? jidNormalizedUser(sock.user.id) : getSenderJid(message)
-    if (!config.publico && !message.key.fromMe && !esOwner(remitente)) return
+    const original = message.key.fromMe ? jidNormalizedUser(sock.user.id) : getSenderJid(message)
+    const alternos = [original, message.key.participantAlt, message.key.remoteJidAlt]
+      .filter(jid => jid && !jid.endsWith('@g.us'))
+      .map(jid => jidNormalizedUser(jid))
+    const propietario = alternos.find(esOwner)
+    const remitente = propietario || original
+    const [primera] = texto.trim().split(/\s+/)
+    console.log(`Comando recibido: ${primera} de ${remitente}`)
+    if (!config.publico && !message.key.fromMe && !propietario) {
+      console.log('Ignorado: agrega ese número en "owners" o activa "publico" en config.json')
+      return
+    }
 
     router ??= crearRouter()
     const normalizado = { ...message, message: contenido }
