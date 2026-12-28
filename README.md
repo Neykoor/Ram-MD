@@ -2,38 +2,53 @@
 
 Bot de WhatsApp para probar `@neykoorz/baileys@8.0.9-rc19`.
 
-## Requisitos
+## Instalación en Termux
 
-- Node.js 20 o superior
-- ffmpeg instalado (video, audio, notas de voz y stickers animados)
-
-| Sistema | Instalar ffmpeg |
-|---|---|
-| Termux | `bash termux.sh` (instala todo, ver abajo) |
-| Ubuntu / Debian | `sudo apt install ffmpeg` |
-| Windows | `winget install ffmpeg` |
-
-## Termux
-
-Usa la versión de Termux de F-Droid o GitHub. Dentro de la carpeta del bot, en el almacenamiento interno de Termux (por ejemplo `~/Ram-MD-main`, no en `/sdcard`):
+Usa la versión de Termux de F-Droid o GitHub. Copia y pega:
 
 ```bash
+pkg update -y && pkg upgrade -y
+pkg install -y git
+cd ~
+git clone https://github.com/Neykoor/Ram-MD.git
+cd Ram-MD
 bash termux.sh
 npm start
 ```
 
-El script instala Node.js, ffmpeg y las herramientas para compilar `infinitysqlite`, y después las dependencias de npm. En Android, `sharp` funciona con su versión WebAssembly (`@img/sharp-wasm32`), que es más lenta que la nativa.
+`termux.sh` instala Node.js, ffmpeg, las herramientas para compilar `infinitysqlite` y las dependencias de npm. En Android, `sharp` funciona con su versión WebAssembly (`@img/sharp-wasm32`), que es más lenta que la nativa.
 
-Para que Android no detenga el bot al apagar la pantalla, ejecuta `termux-wake-lock` antes de `npm start`.
+No clones el bot en `/sdcard`: npm falla en el almacenamiento compartido.
 
-## Instalación
-
-En otros sistemas:
+### Volver a iniciar
 
 ```bash
+cd ~/Ram-MD
+npm start
+```
+
+Para que Android no detenga el bot al apagar la pantalla, ejecuta antes `termux-wake-lock`.
+
+### Actualizar
+
+```bash
+cd ~/Ram-MD
+git pull
+bash termux.sh
+```
+
+## Instalación en otros sistemas
+
+Necesitas git, Node.js 20.9 o superior y ffmpeg (`sudo apt install ffmpeg` en Ubuntu y Debian, `winget install ffmpeg` en Windows).
+
+```bash
+git clone https://github.com/Neykoor/Ram-MD.git
+cd Ram-MD
 npm install
 npm start
 ```
+
+## Primer inicio
 
 La primera vez, la consola pide tu número con código de país para darte el código de vinculación. Si presionas Enter sin escribirlo, muestra un QR.
 
