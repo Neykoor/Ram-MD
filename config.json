@@ -3,7 +3,7 @@
   "prefijo": ".",
   "codigoVinculacion": "",
   "owners": [],
-  "publico": false,
+  "publico": true,
   "autenticacion": "archivos",
   "rechazarLlamadas": false,
   "gateway": {
