@@ -2,7 +2,7 @@
   "nombre": "Bot Prueba Baileys",
   "prefijo": ".",
   "codigoVinculacion": "",
-  "owners": [],
+  "owners": ["5216631079388"],
   "publico": true,
   "autenticacion": "archivos",
   "rechazarLlamadas": false,
